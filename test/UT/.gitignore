@@ -1,0 +1,17 @@
+# will have compiled files and executables
+/target/
+
+cjpm.lock
+
+# IntelliJ
+.idea/
+
+*.exe
+*.cjo
+*.bchir2
+*.a
+*.macrocall
+
+# Vscode
+.cache/
+.vscode/

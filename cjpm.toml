@@ -1,0 +1,15 @@
+[dependencies]
+
+# @formatter:off
+[package]
+  cjc-version = "0.54.3"
+  compile-option = ""
+  description = "assert4cj 是一个基于函数断言的单元测试库, 受到 [junit-jupiter-api](https://github.com/junit-team/junit5) 启发。"
+  link-option = ""
+  name = "assert4cj"
+  output-type = "static"
+  src-dir = "src/main/cangjie"
+  target-dir = ""
+  version = "0.1.0"
+  package-configuration = { }
+# @formatter:on
