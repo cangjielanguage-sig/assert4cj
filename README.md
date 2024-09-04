@@ -110,10 +110,10 @@
 ```toml
 # 通常 test 即可
 [dependencies]
-  assert4cj = { git = "https://gitcode.com/changjun/assert4cj.git", branch = "main", version = "0.1.0" }
+  assert4cj = { git = "https://gitcode.com/Cangjie-SIG/assert4cj.git", branch = "master", version = "0.1.0" }
   
 [test-dependencies]
-  assert4cj = { git = "https://gitcode.com/changjun/assert4cj.git", branch = "main", version = "0.1.0" }
+  assert4cj = { git = "https://gitcode.com/Cangjie-SIG/assert4cj.git", branch = "master", version = "0.1.0" }
 ```
 
 ### 3.1 编译构建（Win/Linux/Mac）
