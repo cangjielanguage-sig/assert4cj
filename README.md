@@ -187,8 +187,8 @@ $ cd ./test/UT # 期望未来仓颉项目可以直接在根目录执行 `$ cjpm 
 $ cjpm test
 ->
 ...
-Summary: TOTAL: 36
-    PASSED: 36, SKIPPED: 0, ERROR: 0
+Summary: TOTAL: 50
+    PASSED: 50, SKIPPED: 0, ERROR: 0
     FAILED: 0
 ...
 ```

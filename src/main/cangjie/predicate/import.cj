@@ -15,3 +15,5 @@
  */
 
 package assert4cj.predicate
+
+internal import assert4cj.*

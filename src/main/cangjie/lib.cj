@@ -15,3 +15,14 @@
  */
 
 package assert4cj
+
+public interface StringEmptyExt {}
+
+extend String <: StringEmptyExt {
+    /**
+     * 判断字符串不为空
+     */
+    public func isNotEmpty(): Bool {
+        return !this.isEmpty()
+    }
+}
