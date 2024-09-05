@@ -24,14 +24,4 @@ package assert4cj.predicate
  * @version 0.1.0
  * @since 2024/09/04
  */
-public interface Predicate<T> {
-    /**
-     * 断言函数
-     * |- 默认: 假, 需要子类自行实现具体的断言逻辑判定
-     *
-     * @param target 目标字符串
-     * @param T T 类型
-     * @return `Bool`
-     */
-    static func test(target: Option<T>): Bool
-}
+public interface Predicate {}

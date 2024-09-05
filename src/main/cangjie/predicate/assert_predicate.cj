@@ -24,4 +24,4 @@ package assert4cj.predicate
  * @version 0.1.0
  * @since 2024/09/04
  */
-public interface AssertPredicate<T> <: Predicate<T> {}
+public interface AssertPredicate <: Predicate {}

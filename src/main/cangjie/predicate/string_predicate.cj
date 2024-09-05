@@ -18,21 +18,14 @@ package assert4cj.predicate
 
 /**
  * AssertPredicate interface.
- * |- 断言接口
+ * |- `String` 断言接口
  * |- 基于 [`Option`] 的拆装箱功能, 故意把部分参数类型设计为 `Option`.
  *
  * @author changjun
  * @version 0.1.0
  * @since 2024/09/04
  */
-public interface StringPredicate <: AssertPredicate<String> {
-
-    // ---------------------------------------------------------------- test
-
-    static func test(target: Option<String>): Bool {
-        // 注意: isNotEmpty() 来自于: `String` 扩展, @see `lib.cj`
-        return target.isSome() && target.getOrThrow().isNotEmpty()
-    }
+public interface StringPredicate <: AssertPredicate {
 
     // ---------------------------------------------------------------- isEmpty
 

@@ -127,7 +127,7 @@
 ```cj
 package your.package
 
-// 1.导包其他包 ...
+// 1.导入其他包 ...
 // 2.导入单元测试宏支持
 import std.unittest.testmacro.*
 // 3.导入 assert4cj 断言支持
@@ -187,8 +187,8 @@ $ cd ./test/UT # 期望未来仓颉项目可以直接在根目录执行 `$ cjpm 
 $ cjpm test
 ->
 ...
-Summary: TOTAL: 50
-    PASSED: 50, SKIPPED: 0, ERROR: 0
+Summary: TOTAL: 58
+    PASSED: 58, SKIPPED: 0, ERROR: 0
     FAILED: 0
 ...
 ```

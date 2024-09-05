@@ -48,12 +48,18 @@ public class StringPredicateTest {
     public func testIsEmpty() {
         Assertions.assertTrue(StringPredicate.isEmpty(""))
         Assertions.assertFalse(StringPredicate.isEmpty("Hello, World"))
+
+        let bad = Option<String>.None
+        Assertions.assertTrue(StringPredicate.isEmpty(bad))
     }
 
     @TestCase
     public func testIsNotEmpty() {
         Assertions.assertFalse(StringPredicate.isNotEmpty(""))
         Assertions.assertTrue(StringPredicate.isNotEmpty("Hello, World"))
+
+        let bad = Option<String>.None
+        Assertions.assertFalse(StringPredicate.isNotEmpty(bad))
     }
 
     // ----------------------------------------------------------------
@@ -67,6 +73,10 @@ public class StringPredicateTest {
         Assertions.assertTrue(StringPredicate.isStartsWith("Hello, World", "Hello,"))
         Assertions.assertTrue(StringPredicate.isStartsWith("Hello, World", "Hello, "))
         Assertions.assertTrue(StringPredicate.isStartsWith("Hello, World", "Hello, World"))
+
+        let x = Option<String>.None
+        Assertions.assertFalse(StringPredicate.isStartsWith(x, ""))
+        Assertions.assertFalse(StringPredicate.isStartsWith(x, "A"))
     }
 
     @TestCase
@@ -78,6 +88,10 @@ public class StringPredicateTest {
         Assertions.assertFalse(StringPredicate.isNotStartsWith("Hello, World", "Hello,"))
         Assertions.assertFalse(StringPredicate.isNotStartsWith("Hello, World", "Hello, "))
         Assertions.assertFalse(StringPredicate.isNotStartsWith("Hello, World", "Hello, World"))
+
+        let x = Option<String>.None
+        Assertions.assertTrue(StringPredicate.isNotStartsWith(x, ""))
+        Assertions.assertTrue(StringPredicate.isNotStartsWith(x, "A"))
     }
 
     // ----------------------------------------------------------------
@@ -93,6 +107,10 @@ public class StringPredicateTest {
         Assertions.assertTrue(StringPredicate.isEndsWith("Hello, World", " World"))
         Assertions.assertTrue(StringPredicate.isEndsWith("Hello, World", ", World"))
         Assertions.assertTrue(StringPredicate.isEndsWith("Hello, World", "Hello, World"))
+
+        let x = Option<String>.None
+        Assertions.assertFalse(StringPredicate.isEndsWith(x, ""))
+        Assertions.assertFalse(StringPredicate.isEndsWith(x, "A"))
     }
 
     @TestCase
@@ -106,6 +124,10 @@ public class StringPredicateTest {
         Assertions.assertFalse(StringPredicate.isNotEndsWith("Hello, World", " World"))
         Assertions.assertFalse(StringPredicate.isNotEndsWith("Hello, World", ", World"))
         Assertions.assertFalse(StringPredicate.isNotEndsWith("Hello, World", "Hello, World"))
+
+        let x = Option<String>.None
+        Assertions.assertTrue(StringPredicate.isNotEndsWith(x, ""))
+        Assertions.assertTrue(StringPredicate.isNotEndsWith(x, "A"))
     }
 
     // ----------------------------------------------------------------
@@ -119,17 +141,14 @@ public class StringPredicateTest {
 
         Assertions.assertTrue("A" == "A")
         Assertions.assertFalse("A" == "B")
-    }
 
-    @TestCase
-    public func testIsNotEquals() {
-        Assertions.assertFalse(StringPredicate.isNotEquals("", ""))
+        let x = Option<String>.None
+        let y = Option<String>.None
 
-        Assertions.assertTrue(StringPredicate.isNotEquals("Hello, World", ""))
-        Assertions.assertTrue(StringPredicate.isNotEquals("", "Hello, World"))
+        Assertions.assertTrue(x == y)
 
-        Assertions.assertFalse(StringPredicate.isNotEquals("Hello, World", "Hello, World"))
-        Assertions.assertTrue(StringPredicate.isNotEquals("Hello, World", "Hello, Cangjie"))
+        Assertions.assertFalse(x == "A")
+        Assertions.assertFalse(x == "")
     }
 
     @TestCase
@@ -141,6 +160,31 @@ public class StringPredicateTest {
 
         Assertions.assertTrue(StringPredicate.isEquals("Hello, World", "Hello, World"))
         Assertions.assertFalse(StringPredicate.isEquals("Hello, World", "Hello, Cangjie"))
+
+        let x = Option<String>.None
+        let y = Option<String>.None
+        Assertions.assertFalse(StringPredicate.isEquals(x, "Hello, Cangjie"))
+        Assertions.assertFalse(StringPredicate.isEquals("Hello, World", y))
+
+        Assertions.assertTrue(StringPredicate.isEquals(x, y))
+    }
+
+    @TestCase
+    public func testIsNotEquals() {
+        Assertions.assertFalse(StringPredicate.isNotEquals("", ""))
+
+        Assertions.assertTrue(StringPredicate.isNotEquals("Hello, World", ""))
+        Assertions.assertTrue(StringPredicate.isNotEquals("", "Hello, World"))
+
+        Assertions.assertFalse(StringPredicate.isNotEquals("Hello, World", "Hello, World"))
+        Assertions.assertTrue(StringPredicate.isNotEquals("Hello, World", "Hello, Cangjie"))
+
+        let x = Option<String>.None
+        let y = Option<String>.None
+        Assertions.assertTrue(StringPredicate.isNotEquals(x, "Hello, Cangjie"))
+        Assertions.assertTrue(StringPredicate.isNotEquals("Hello, World", y))
+
+        Assertions.assertFalse(StringPredicate.isNotEquals(x, y))
     }
 
     // ----------------------------------------------------------------
@@ -169,6 +213,13 @@ public class StringPredicateTest {
 
         Assertions.assertFalse(StringPredicate.isContains("A", "B"))
         Assertions.assertFalse(StringPredicate.isContains("B", "A"))
+
+        let x = Option<String>.None
+        let y = Option<String>.None
+        Assertions.assertFalse(StringPredicate.isContains(x, "A"))
+        Assertions.assertTrue(StringPredicate.isContains("B", x))
+
+        Assertions.assertTrue(StringPredicate.isContains(x, y))
     }
 
     @TestCase
@@ -182,5 +233,12 @@ public class StringPredicateTest {
 
         Assertions.assertTrue(StringPredicate.isNotContains("A", "B"))
         Assertions.assertTrue(StringPredicate.isNotContains("B", "A"))
+
+        let x = Option<String>.None
+        let y = Option<String>.None
+        Assertions.assertTrue(StringPredicate.isNotContains(x, "A"))
+        Assertions.assertFalse(StringPredicate.isNotContains("B", x))
+
+        Assertions.assertFalse(StringPredicate.isNotContains(x, y))
     }
 }
