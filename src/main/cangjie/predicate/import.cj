@@ -15,3 +15,7 @@
  */
 
 package assert4cj.predicate
+
+internal import std.core.*
+internal import std.collection.*
+internal import assert4cj.*
