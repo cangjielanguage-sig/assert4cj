@@ -44,7 +44,13 @@
     └── main
         └── cangjie
             └── predicate
-                ├── import.cj // TODO 具体断言类待实现
+                ├── array_predicate.cj
+                ├── assert_predicate.cj
+                ├── collection_predicate.cj
+                ├── hash_map_predicate.cj
+                ├── import.cj
+                ├── predicate.cj
+                ├── string_predicate.cj
             └── unittest
                 ├── assert.cj
                 ├── expect.cj
@@ -102,6 +108,13 @@
 - `expectNotEmpty`
 - `expectContains`
 - `expectNotContains`
+
+#### 2.2.3.`Predicate`
+
+- `ArrayPredicate`
+- `CollectionPredicate`
+- `HashMapPredicate`
+- `StringPredicate`
 
 ## <img alt="" src="./doc/readme-image/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
 

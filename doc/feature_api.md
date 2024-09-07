@@ -587,3 +587,39 @@ public func testExpectNotEmpty() {
     }
     ```
     
+
+
+
+## 3.`Predicate`
+
+### 3.1.`ArrayPredicate`
+
+- `isEmpty`
+- `isNotEmpty`
+- `isContains`
+- `isNotContains`
+
+### 3.2.`CollectionPredicate`
+
+- `isEmpty`
+- `isNotEmpty`
+- `isContains`
+- `isNotContains`
+
+### 3.3.`HashMapPredicate`
+
+- `isEmpty`
+- `isNotEmpty`
+
+### 3.4.`StringPredicate`
+
+- `isEmpty`
+- `isNotEmpty`
+- `isStartsWith`
+- `isNotStartsWith`
+- `isEndsWith`
+- `isNotEndsWith`
+- `isEquals`
+- `isNotEquals`
+- `isContains`
+- `isNotContains`
