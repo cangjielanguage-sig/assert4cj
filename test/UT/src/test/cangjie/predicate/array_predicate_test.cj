@@ -86,7 +86,7 @@ public class ArrayPredicateTest {
         // None - x -> false
         Assertions.assertFalse(ArrayPredicate.isContains(x1, 1))
         Assertions.assertFalse(ArrayPredicate.isContains(x2, "Hello"))
-        // [](None) - x -> false
+        // 空数组 - x -> false
         Assertions.assertFalse(ArrayPredicate.isContains(x3, 1))
         Assertions.assertFalse(ArrayPredicate.isContains(x4, "Hello"))
 
@@ -94,7 +94,7 @@ public class ArrayPredicateTest {
         Assertions.assertFalse(ArrayPredicate.isContains(y1, y3))
         Assertions.assertFalse(ArrayPredicate.isContains(y2, y4))
 
-        // [](None) - None -> false
+        // 空数组 - None -> false
         Assertions.assertFalse(ArrayPredicate.isContains(x1, y3))
         Assertions.assertFalse(ArrayPredicate.isContains(x2, y4))
 
@@ -124,7 +124,7 @@ public class ArrayPredicateTest {
         Assertions.assertTrue(ArrayPredicate.isNotContains(x1, 1))
         Assertions.assertTrue(ArrayPredicate.isNotContains(x2, "Hello"))
 
-        // [](None) - x -> ture
+        // 空数组 - x -> ture
         Assertions.assertTrue(ArrayPredicate.isNotContains(x3, 1))
         Assertions.assertTrue(ArrayPredicate.isNotContains(x4, "Hello"))
 
@@ -132,7 +132,7 @@ public class ArrayPredicateTest {
         Assertions.assertTrue(ArrayPredicate.isNotContains(y1, y3))
         Assertions.assertTrue(ArrayPredicate.isNotContains(y2, y4))
 
-        // [](None) - None -> ture
+        // 空数组 - None -> ture
         Assertions.assertTrue(ArrayPredicate.isNotContains(x1, y3))
         Assertions.assertTrue(ArrayPredicate.isNotContains(x2, y4))
 
