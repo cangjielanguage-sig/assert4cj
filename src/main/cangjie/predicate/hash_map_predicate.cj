@@ -28,12 +28,24 @@ public interface HashMapPredicate<K, V> <: AssertPredicate where K <: Hashable &
 
     // ----------------------------------------------------------------
 
+    /**
+     * 断言 `HashMap<K,V>` 是否为空.
+     *
+     * @param elements `HashMap<K, V>` 元素列表, 支持 `Option<T>` 自动装箱
+     * @return `Bool` true: 空, false: 非空
+     */
     static func isEmpty(elements: Option<HashMap<K, V>>): Bool {
         return elements.isNone() || elements.getOrThrow().isEmpty()
     }
 
     // ----------------------------------------------------------------
 
+    /**
+     * 断言 `HashMap<K,V>` 不为空.
+     *
+     * @param elements `HashMap<K, V>` 元素列表, 支持 `Option<T>` 自动装箱
+     * @return `Bool` true: 不为空, false: 空
+     */
     static func isNotEmpty(elements: Option<HashMap<K, V>>): Bool {
         return elements.isSome() && !elements.getOrThrow().isEmpty()
     }

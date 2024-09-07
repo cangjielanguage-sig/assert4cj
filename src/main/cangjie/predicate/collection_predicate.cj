@@ -28,13 +28,81 @@ public interface CollectionPredicate<T> <: AssertPredicate where T <: Comparable
 
     // ---------------------------------------------------------------- isEmpty
 
+    /**
+     * 断言 `Collection<T>` 是否为空.
+     *
+     * @param elements `Collection<T>` 元素列表, 支持 `Option<T>` 自动装箱
+     * @return `Bool` true: 空, false: 非空
+     */
     static func isEmpty(elements: Option<Collection<T>>): Bool {
         return elements.isNone() || elements.getOrThrow().isEmpty()
     }
 
     // ---------------------------------------------------------------- isNotEmpty
 
+    /**
+     * 断言 `Collection<T>` 不为空.
+     *
+     * @param elements `Collection<T>` 元素列表, 支持 `Option<T>` 自动装箱
+     * @return `Bool` true: 空, false: 非空
+     */
     static func isNotEmpty(elements: Option<Collection<T>>): Bool {
         return elements.isSome() && !elements.getOrThrow().isEmpty()
+    }
+
+    // ----------------------------------------------------------------
+
+    /**
+     * 断言 `ArrayList<T>` 是否包含指定元素 `T`.
+     *
+     * @param haystack `ArrayList<T>` 元素列表, 支持 `Option<T>` 自动装箱
+     * @param needle 指定 `T` 元素, 支持 `Option<T>` 自动装箱
+     * @return `Bool` true: 包含, false: 不包含
+     */
+    static func isContains(haystack: Option<ArrayList<T>>, needle: Option<T>): Bool {
+        if (needle.isNone() || needle.isNone()) {
+            return false
+        }
+
+        return haystack.isSome() && needle.isSome() && haystack.getOrThrow().contains(needle.getOrThrow())
+    }
+
+    /**
+     * 断言 `ArrayList<T>` 是否包含指定元素 `T`.
+     *
+     * @param haystack `ArrayList<T>` 元素列表, 支持 `Option<T>` 自动装箱
+     * @param needle 指定 `T` 元素, 支持 `Option<T>` 自动装箱
+     * @return `Bool` true: 不包含, false: 包含
+     */
+    static func isNotContains(haystack: Option<ArrayList<T>>, needle: Option<T>): Bool {
+        return !isContains(haystack, needle)
+    }
+
+    // ----------------------------------------------------------------
+
+    /**
+     * 断言 `Set<T>` 是否包含指定元素 `T`.
+     *
+     * @param haystack `Set<T>` 元素列表, 支持 `Option<T>` 自动装箱
+     * @param needle 指定 `T` 元素, 支持 `Option<T>` 自动装箱
+     * @return `Bool` true: 包含, false: 不包含
+     */
+    static func isContains(haystack: Option<Set<T>>, needle: Option<T>): Bool {
+        if (needle.isNone() || needle.isNone()) {
+            return false
+        }
+
+        return haystack.isSome() && needle.isSome() && haystack.getOrThrow().contains(needle.getOrThrow())
+    }
+
+    /**
+     * 断言 `Set<T>` 是否包含指定元素 `T`.
+     *
+     * @param haystack `Set<T>` 元素列表, 支持 `Option<T>` 自动装箱
+     * @param needle 指定 `T` 元素, 支持 `Option<T>` 自动装箱
+     * @return `Bool` true: 不包含, false: 包含
+     */
+    static func isNotContains(haystack: Option<Set<T>>, needle: Option<T>): Bool {
+        return !isContains(haystack, needle)
     }
 }

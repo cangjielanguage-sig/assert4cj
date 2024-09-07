@@ -123,4 +123,38 @@ public class CollectionPredicateTest {
         Assertions.assertFalse(CollectionPredicate.isNotEmpty(y2))
         Assertions.assertFalse(CollectionPredicate.isNotEmpty(y3))
     }
+
+    // ----------------------------------------------------------------
+
+    @TestCase
+    public func testArrayListIsContains() {
+        let x1 = ArrayList<Int64>([1, 2, 3, 10086])
+
+        Assertions.assertTrue(CollectionPredicate.isContains(x1, 10086))
+        Assertions.assertFalse(CollectionPredicate.isContains(x1, 4))
+    }
+
+    @TestCase
+    public func testArrayListIsNotContains() {
+        let x1 = ArrayList<Int64>([1, 2, 3, 10086])
+
+        Assertions.assertFalse(CollectionPredicate.isNotContains(x1, 10086))
+        Assertions.assertTrue(CollectionPredicate.isNotContains(x1, 4))
+    }
+
+    @TestCase
+    public func testSetIsContains() {
+        let x1 = HashSet<Int64>([1, 2, 3, 10086])
+
+        Assertions.assertTrue(CollectionPredicate.isContains(x1, 10086))
+        Assertions.assertFalse(CollectionPredicate.isContains(x1, 4))
+    }
+
+    @TestCase
+    public func testSetIsNotContains() {
+        let x1 = HashSet<Int64>([1, 2, 3, 10086])
+
+        Assertions.assertFalse(CollectionPredicate.isNotContains(x1, 10086))
+        Assertions.assertTrue(CollectionPredicate.isNotContains(x1, 4))
+    }
 }

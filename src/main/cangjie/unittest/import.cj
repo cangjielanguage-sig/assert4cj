@@ -19,4 +19,3 @@ package assert4cj.unittest
 internal import std.core.*
 internal import std.collection.*
 internal import std.unittest.*
-internal import std.unittest.AssertException

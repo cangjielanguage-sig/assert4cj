@@ -128,6 +128,7 @@
 package your.package
 
 // 1.导入其他包 ...
+// import ...
 // 2.导入单元测试宏支持
 import std.unittest.testmacro.*
 // 3.导入 assert4cj 断言支持
@@ -187,8 +188,8 @@ $ cd ./test/UT # 期望未来仓颉项目可以直接在根目录执行 `$ cjpm 
 $ cjpm test
 ->
 ...
-Summary: TOTAL: 58
-    PASSED: 58, SKIPPED: 0, ERROR: 0
+Summary: TOTAL: 66
+    PASSED: 66, SKIPPED: 0, ERROR: 0
     FAILED: 0
 ...
 ```
@@ -206,16 +207,6 @@ Summary: TOTAL: 58
 ```cj
 // 对于 @Expect 类的断言 -> 由于有 "延迟效应", 所以目前只测试断言成功的场景,断言失败的场景我还不知道该怎么写
 ```
-
-### 3.4.接下来
-
-- 设计专有的 `Predicate` 断言类来执行断言
-  - `BooleanPredicate`
-  - `CollectionPredicate`
-  - `HashMapPredicate`
-  - `StringPredicate`
-  - `...`
-
 
 
 ## <img alt="" src="./doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
